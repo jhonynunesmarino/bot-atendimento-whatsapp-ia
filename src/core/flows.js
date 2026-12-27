@@ -1,5 +1,11 @@
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+const isValidDate = value => {
+  if (!DATE_RE.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+};
 export function startAppointment() { return { flow: 'appointment', step: 'name', data: {} }; }
 export function handleAppointment(state, input, phone, repository, knowledge) {
   const next = { ...state, data: { ...(state.data || {}) } }; const value = input.trim();
@@ -11,11 +17,11 @@ export function handleAppointment(state, input, phone, repository, knowledge) {
     next.data.service = service.name; next.step = 'date'; return { state: next, reply: 'Qual data prefere? Use o formato AAAA-MM-DD (ex.: 2027-01-15).' };
   }
   if (next.step === 'date') {
-    if (!DATE_RE.test(value) || Number.isNaN(Date.parse(value + 'T12:00:00'))) return { state: next, reply: 'Data inválida. Envie no formato AAAA-MM-DD.' };
+    if (!isValidDate(value)) return { state: next, reply: 'Data inválida. Envie no formato AAAA-MM-DD.' };
     next.data.date = value; next.step = 'time'; return { state: next, reply: 'Qual horário prefere? Use HH:MM. O pedido será registrado como pendente de confirmação.' };
   }
   if (next.step === 'time') {
-    if (!TIME_RE.test(value)) return { state: next, reply: 'Horário inválido. Envie no formato HH:MM.' };
+    if (!TIME_RE.test(value)) return { state: next, reply: 'Horário inválido. Envie HH:MM.' };
     next.data.time = value; next.step = 'confirm';
     return { state: next, reply: 'Confirma o pedido?\nNome: ' + next.data.name + '\nServiço: ' + next.data.service + '\nData: ' + next.data.date + '\nHorário: ' + next.data.time + '\nResponda SIM para salvar ou NÃO para cancelar.' };
   }
