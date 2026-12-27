@@ -11,11 +11,12 @@ test('fluxo completo de agendamento persiste como pendente', () => {
   assert.match(confirmation.reply, /PENDENTE/); assert.equal(repo.listAppointments().length, 1);
   assert.equal(repo.listAppointments()[0].name, 'Ana'); db.close();
 });
-test('rejeita data inválida', () => {
+test('rejeita data e horário inválidos, inclusive dia inexistente', () => {
   const { db, repo } = setup(); let state = startAppointment();
   state = handleAppointment(state, 'Bia', '55', repo, knowledge).state;
   state = handleAppointment(state, 'Design de sobrancelhas', '55', repo, knowledge).state;
-  assert.match(handleAppointment(state, 'amanhã', '55', repo, knowledge).reply, /Data inválida/); db.close();
+  assert.match(handleAppointment(state, 'amanhã', '55', repo, knowledge).reply, /Data inválida/);
+  assert.match(handleAppointment(state, '2027-02-31', '55', repo, knowledge).reply, /Data inválida/); db.close();
 });
 test('qualifica e registra lead', () => {
   const { db, repo } = setup(); let state = { flow: 'lead', step: 'name', data: {} };
