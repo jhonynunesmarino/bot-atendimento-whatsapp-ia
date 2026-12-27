@@ -1,0 +1,24 @@
+{
+  "business": {
+    "name": "Studio Aurora Estética",
+    "description": "Clínica fictícia de estética e bem-estar usada apenas para demonstração.",
+    "address": "Rua das Flores, 120, Centro — Curitiba/PR",
+    "phone": "(41) 3333-0000",
+    "hours": "Segunda a sábado, das 09h às 18h. Fechado aos domingos.",
+    "booking_policy": "Agendamentos dependem de confirmação da equipe. Chegue 10 minutos antes."
+  },
+  "services": [
+    { "id": "limpeza-pele", "name": "Limpeza de pele", "duration_minutes": 60, "price_brl": 120.00, "description": "Higienização e cuidado facial." },
+    { "id": "design-sobrancelha", "name": "Design de sobrancelhas", "duration_minutes": 30, "price_brl": 45.00, "description": "Design personalizado." },
+    { "id": "massagem-relaxante", "name": "Massagem relaxante", "duration_minutes": 50, "price_brl": 100.00, "description": "Sessão para relaxamento e bem-estar." }
+  ],
+  "faqs": [
+    { "question": "Preciso agendar?", "answer": "Sim. O atendimento é realizado com horário marcado. Posso ajudar a solicitar um agendamento.", "keywords": ["agendar", "marcar", "reserva"] },
+    { "question": "Onde fica?", "answer": "Estamos na Rua das Flores, 120, Centro — Curitiba/PR.", "keywords": ["endereço", "localização", "fica", "como chegar"] },
+    { "question": "Quais são os horários?", "answer": "Atendemos de segunda a sábado, das 09h às 18h. Aos domingos não abrimos.", "keywords": ["horário", "funcionamento", "abre", "fecha"] },
+    { "question": "Quais formas de pagamento?", "answer": "Aceitamos PIX, dinheiro e cartões de débito e crédito.", "keywords": ["pagamento", "pix", "cartão", "dinheiro"] },
+    { "question": "Como falar com uma pessoa?", "answer": "Digite atendente a qualquer momento para falar com nossa equipe.", "keywords": ["humano", "pessoa", "atendente"] }
+  ],
+  "lead_questions": ["Qual serviço você procura?", "Para quando gostaria de realizar o atendimento?", "Qual a melhor forma de contato?"],
+  "handoff_keywords": ["atendente", "humano", "pessoa", "falar com alguém", "falar com uma pessoa"]
+}
