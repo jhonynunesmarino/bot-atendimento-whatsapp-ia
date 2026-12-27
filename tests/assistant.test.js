@@ -14,6 +14,10 @@ test('não consulta IA para preço ausente na base', async () => {
   const result = await getAnswer('qual o preço da criolipólise?', knowledge, { enabled: true, apiKey: 'dummy', baseUrl: 'https://invalid.local', model: 'test' });
   assert.equal(result.type, 'unknown'); assert.doesNotMatch(result.answer, /R\$/);
 });
+test('não inventa disponibilidade ou horário para datas não cadastradas', async () => {
+  const result = await getAnswer('tem vaga amanhã às 14h?', knowledge, { enabled: true, apiKey: 'dummy', baseUrl: 'https://invalid.local', model: 'test' });
+  assert.equal(result.type, 'unknown');
+});
 test('identifica solicitação de atendimento humano', () => { assert.equal(findKnowledgeAnswer('quero falar com atendente', knowledge).type, 'handoff'); });
 test('usa fallback local quando IA está desativada', async () => {
   const result = await getAnswer('qual o horário de funcionamento?', knowledge, { enabled: false });
