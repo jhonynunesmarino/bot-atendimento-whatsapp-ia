@@ -1,5 +1,5 @@
 const normalize = text => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-const PRICE_OR_HOURS_RE = /\b(preco|valor|custa|quanto|horario|funcionamento|abre|aberto|fecha|fechado)\b/;
+const PRICE_OR_HOURS_RE = /\b(preco|valor|custa|quanto|horario|funcionamento|abre|aberto|fecha|fechado|vaga|disponibilidade|disponivel|feriado|amanha|hoje)\b/;
 export function findKnowledgeAnswer(message, knowledge) {
   const text = normalize(message);
   if ((knowledge.handoff_keywords || []).some(word => text.includes(normalize(word)))) return { type: 'handoff', answer: 'Claro! Vou chamar uma pessoa da nossa equipe. Aguarde um instante; o atendimento automático ficará pausado.' };
@@ -36,7 +36,7 @@ export async function askAI(message, knowledge, config) {
 export async function getAnswer(message, knowledge, aiConfig) {
   const local = findKnowledgeAnswer(message, knowledge);
   if (local.type !== 'unknown') return local;
-  // Never delegate unknown price/hour questions to an LLM: fail closed to prevent fabricated business facts.
+  // Fail closed on missing prices, hours and availability facts.
   if (PRICE_OR_HOURS_RE.test(normalize(message))) return local;
   const aiAnswer = await askAI(message, knowledge, aiConfig);
   return aiAnswer ? { type: 'ai', answer: aiAnswer } : local;
